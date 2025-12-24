@@ -1,0 +1,1251 @@
+/* #region shared section */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection,
+div.home div.content div.btns a.btn,
+div.gallery div.item div.item-layer h2,
+div.contact div.content ul.contact-info li div.icon i,
+div.contact div.content form button,
+div.footer div.about div.mealify-logo h2,
+div.footer div.about p,
+div.footer div.about div.social-media h3,
+div.footer div.about div.social-media ul li a,
+div.footer div.newsletter h3,
+div.footer div.newsletter p,
+div.footer div.newsletter div.email button,
+div.footer div.newsletter div.quick-links ul li i,
+div.footer div.newsletter div.quick-links ul li a,
+div.footer div.contacts h3,
+div.footer div.contacts ul li p,
+div.footer div.contacts ul li a,
+body:has(input#theme-icon:checked) div.home div.navbar div.navbar-logo a,
+body:has(input#theme-icon:checked) div.home div.navbar div.theme-mode-icon i,
+body:has(input#theme-icon:checked) div.home div.content h1,
+body:has(input#theme-icon:checked) div.home div.content div.btns a.video-btn,
+body:has(input#theme-icon:checked) div.header-section p,
+body:has(input#theme-icon:checked) div.chefs div.item div.item-content h3,
+body:has(input#theme-icon:checked) div.contact div.content ul.contact-info li p,
+body:has(input#theme-icon:checked)
+  div.contact
+  div.content
+  ul.contact-info
+  li
+  a {
+  color: var(--white-color);
+}
+
+::selection {
+  background-color: hsla(
+    var(--primary-hue),
+    var(--primary-saturation),
+    var(--primary-lightness),
+    0.7
+  );
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  border-left: 2px solid var(--light-gray-color);
+  box-shadow: 0 0 21px #0003 inset;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #000;
+  box-shadow: 0 0 10px #eeeeee8c inset;
+}
+
+::-webkit-scrollbar-thumb,
+div.home div.content div.btns a.btn,
+div.contact div.content form button {
+  border-radius: 100px;
+}
+
+:root {
+  --primary-font: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --secondary-font: "Amatic SC", sans-serif;
+  --tertiary-font: "Inter", sans-serif;
+  --primary-hue: 0;
+  --primary-saturation: 84%;
+  --primary-lightness: 44%;
+  --primary-color: hsl(
+    var(--primary-hue),
+    var(--primary-saturation),
+    var(--primary-lightness)
+  );
+  --default-color: #212529;
+  --tertiary-color: #7f7f90;
+  --light-gray-color: #eee;
+  --white-hue: 0;
+  --white-saturation: 0%;
+  --white-lightness: 100%;
+  --white-color: hsl(
+    var(--white-hue),
+    var(--white-saturation),
+    var(--white-lightness)
+  );
+  --padding-10: 10px;
+  --padding-25: 25px;
+  --padding-50: 50px;
+  --margin-5: 5px;
+  --margin-20: 20px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-18: 18px;
+  --animation-duration: 0.4s;
+  --border-radius-50: 50%;
+  --gap: 30px;
+  --fw-400: 400;
+  --fw-700: 700;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--padding-50);
+}
+
+body,
+div.contact div.content form ::placeholder,
+div.contact div.content form button {
+  font-family: var(--primary-font);
+}
+
+body,
+div.home div.navbar div.navbar-logo a,
+div.home div.content div.btns a.video-btn,
+div.contact div.content ul.contact-info li a {
+  color: var(--default-color);
+}
+
+.w-100,
+body:not(body:has(:target))
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#home"]::after,
+div.home div.navbar div.navbar-links ul li a:hover::after,
+body:has(div.home:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#home"]::after,
+body:has(div.chefs:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#chefs"]::after,
+body:has(div.gallery:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#gallery"]::after,
+body:has(div.contact:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#contact"]::after,
+div.chefs div.item div.photo::after {
+  width: 100%;
+}
+
+.container {
+  width: 90%;
+  margin-inline: auto;
+}
+
+.d-flex {
+  display: flex;
+}
+
+.justify-content-space-between {
+  justify-content: space-between;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.no-underline {
+  text-decoration: none;
+}
+
+.no-bullets {
+  list-style: none;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+div.home div.navbar div.navbar-links ul li a::after,
+div.photo img,
+div.contact div.content iframe {
+  display: block;
+}
+
+.txt-center {
+  text-align: center;
+}
+
+.justify-content-center {
+  justify-content: center;
+}
+
+div.home div.navbar div.navbar-links ul li a::after,
+.p-relative {
+  position: relative;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+div.home div.content div.btns a.video-btn div.icon::before,
+div.chefs div.item div.photo::after,
+.p-absolute {
+  position: absolute;
+}
+
+div.chefs div.item div.photo::after,
+.bottom-0 {
+  bottom: 0;
+}
+
+div.home div.navbar div.navbar-links ul li a,
+div.header-section h2,
+div.chefs div.item div.item-content h4,
+div.chefs div.item div.item-content p,
+body:has(input#theme-icon:checked) div.home div.content p {
+  color: var(--tertiary-color);
+}
+
+div.header-section h2,
+div.chefs div.item div.item-content h3,
+div.gallery div.item div.item-layer h2,
+div.contact div.content ul.contact-info li h3,
+div.footer div.about div.social-media h3,
+div.footer div.newsletter h3,
+div.footer div.contacts h3 {
+  font-family: var(--tertiary-font);
+}
+
+div.header-section h2,
+div.chefs div.item div.item-content h4 {
+  font-size: var(--fs-14);
+  font-weight: var(--fw-400);
+}
+
+.txt-uppercase {
+  text-transform: uppercase;
+}
+
+div.home div.content h1,
+div.header-section p {
+  font-family: var(--secondary-font);
+}
+
+div.header-section p {
+  font-size: var(--padding-50);
+}
+
+div.home div.navbar div.navbar-logo a span,
+div.home div.content div.btns a.video-btn:hover,
+div.header-section p span,
+div.footer div.about div.mealify-logo h2 span,
+div.footer div.contacts ul li i {
+  color: var(--primary-color);
+}
+
+@media screen and (min-width: 768px) {
+  .flex-md-row {
+    flex-direction: row;
+  }
+
+  .flex-md-wrap {
+    flex-wrap: wrap;
+  }
+
+  .justify-content-md-space-between {
+    justify-content: space-between;
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .justify-content-lg-space-between {
+    justify-content: space-between;
+  }
+}
+/* #endregion */
+
+/* #region home section */
+div.home,
+div.gallery {
+  background-color: var(--light-gray-color);
+}
+
+div.home {
+  min-height: 100vh;
+}
+
+div.home div.navbar,
+div.home div.content div.btns a.video-btn div.icon::before {
+  background-color: var(--white-color);
+}
+
+div.home div.navbar {
+  padding-block: var(--padding-25);
+  position: fixed;
+  top: 0;
+  z-index: 2;
+}
+
+div.home div.navbar div.navbar-logo a,
+div.contact div.content ul.contact-info li div.opening-hours p span {
+  font-weight: var(--fw-700);
+}
+
+div.home div.navbar div.navbar-logo a {
+  font-size: var(--gap);
+}
+
+div.home div.navbar div.navbar-links ul {
+  column-gap: var(--gap);
+}
+
+div.home div.navbar div.navbar-links ul li a {
+  font-size: 17px;
+}
+
+div.home div.navbar div.navbar-links ul li a,
+div.home div.content div.btns a.video-btn,
+div.chefs div.item div.social-media ul li a i {
+  transition: color var(--animation-duration);
+}
+
+div.home div.navbar div.navbar-links ul li a::after,
+div.home div.content div.btns a.video-btn div.icon::before,
+div.chefs div.item div.photo::after {
+  content: "";
+}
+
+div.home div.navbar div.navbar-links ul li a::after {
+  width: 0;
+  height: 2px;
+  top: var(--margin-5);
+  transition: width var(--animation-duration);
+}
+
+div.home div.navbar div.navbar-links ul li a::after,
+div.home div.content div.btns a.btn,
+div.contact div.content ul.contact-info li div.icon,
+div.contact div.content form button,
+div.footer div.newsletter div.email button {
+  background-color: var(--primary-color);
+}
+
+body:not(body:has(:target))
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#home"],
+div.home div.navbar div.navbar-links ul li a:hover,
+body:has(div.home:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#home"],
+body:has(div.chefs:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#chefs"],
+body:has(div.gallery:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#gallery"],
+body:has(div.contact:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#contact"] {
+  color: #000;
+}
+
+div.home div.navbar div.theme-mode-icon label i {
+  font-size: var(--padding-25);
+}
+
+div.home div.navbar div.theme-mode-icon label i:hover,
+div.contact div.content form button:hover,
+div.footer div.newsletter div.email button:hover {
+  cursor: pointer;
+}
+
+div.home div.navbar div.theme-mode-icon label i.light-mode-icon,
+div.home div.navbar div.theme-mode-icon input#theme-icon,
+body:has(input#theme-icon:checked)
+  div.home
+  div.navbar
+  div.theme-mode-icon
+  label
+  i.dark-mode-icon {
+  display: none;
+}
+
+div.home div.home-content,
+div.chefs,
+div.gallery {
+  padding-block: var(--padding-50);
+}
+
+div.home div.home-content {
+  margin-top: 60px;
+}
+
+div.home div.home-container {
+  row-gap: var(--padding-50);
+}
+
+div.home div.photo img {
+  filter: drop-shadow(4px 4px 9px #000a);
+}
+
+div.home div.photo img:hover {
+  animation: shake 1s infinite;
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(1px, 1px) rotate(0deg);
+  }
+  10% {
+    transform: translate(-1px, -2px) rotate(-1deg);
+  }
+  20% {
+    transform: translate(-3px, 0px) rotate(1deg);
+  }
+  30% {
+    transform: translate(3px, 2px) rotate(0deg);
+  }
+  40% {
+    transform: translate(1px, -1px) rotate(1deg);
+  }
+  50% {
+    transform: translate(-1px, 2px) rotate(-1deg);
+  }
+  60% {
+    transform: translate(-3px, 1px) rotate(0deg);
+  }
+  70% {
+    transform: translate(3px, 1px) rotate(-1deg);
+  }
+  80% {
+    transform: translate(-1px, -1px) rotate(1deg);
+  }
+  90% {
+    transform: translate(1px, 2px) rotate(0deg);
+  }
+  100% {
+    transform: translate(1px, -2px) rotate(-1deg);
+  }
+}
+
+div.home div.content h1 {
+  font-size: 65px;
+  color: #37373f;
+}
+
+div.home div.content p,
+div.footer div.newsletter div.email {
+  margin-block: var(--margin-20);
+}
+
+div.home div.content p {
+  color: #4f4f5a;
+  line-height: 1.6;
+}
+
+div.home div.content div.btns {
+  column-gap: 40px;
+}
+
+div.home div.content div.btns a.btn,
+div.chefs div.item div.item-content p,
+div.contact div.content form button,
+div.footer div.newsletter div.email button {
+  font-size: var(--fs-15);
+}
+
+div.home div.content div.btns a.btn,
+div.contact div.content form button,
+div.footer div.newsletter div.email button {
+  transition: background-color var(--animation-duration);
+}
+
+div.home div.content div.btns a.btn {
+  padding: var(--padding-10) var(--padding-25);
+  border: 2px solid transparent;
+}
+
+div.home div.content div.btns a.btn:hover,
+div.contact div.content form button:hover,
+div.footer div.newsletter div.email button:hover,
+body:has(input#theme-icon:checked) div.home div.content div.btns a.btn:hover,
+body:has(input#theme-icon:checked) div.contact div.content form button:hover,
+body:has(input#theme-icon:checked)
+  div.footer
+  div.newsletter
+  div.email
+  button:hover {
+  --hover-bg-color: hsl(
+    var(--primary-hue),
+    var(--primary-saturation),
+    calc(var(--primary-lightness) + 5%)
+  );
+  background-color: var(--hover-bg-color);
+}
+
+div.home div.navbar div.navbar-links ul li a,
+div.home div.content div.btns a.video-btn {
+  font-weight: 600;
+}
+
+div.home div.content div.btns a.video-btn div.icon,
+div.home div.content div.btns a.video-btn div.icon::before,
+div.contact div.content ul.contact-info li div.icon,
+div.footer div.about div.mealify-logo div.logo-img {
+  border-radius: var(--border-radius-50);
+}
+
+div.home div.content div.btns a.video-btn div.icon,
+div.footer div.newsletter div.quick-links ul li i {
+  margin-right: var(--margin-5);
+}
+
+div.home div.content div.btns a.video-btn div.icon {
+  width: 55px;
+  height: 55px;
+  background-image: linear-gradient(
+    to right,
+    var(--primary-color) 0 50%,
+    transparent 50% 100%
+  );
+}
+
+div.home div.content div.btns a.video-btn div.icon::before,
+div.footer div.about div.mealify-logo div.logo-img,
+div.footer div.contacts ul li i {
+  width: 40px;
+  height: 40px;
+}
+
+div.home div.content div.btns a.video-btn div.icon::before {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+div.home div.content div.btns a.video-btn div.icon i {
+  z-index: 1;
+}
+
+@media screen and (min-width: 992px) {
+  div.home {
+    display: flex;
+  }
+
+  div.home,
+  div.home div.home-container {
+    align-items: center;
+  }
+
+  div.home div.home-container {
+    flex-direction: row-reverse;
+  }
+
+  div.home div.photo,
+  div.home div.content {
+    width: 40%;
+  }
+
+  div.home div.content {
+    text-align: start;
+  }
+
+  div.home div.content div.btns {
+    justify-content: flex-start;
+  }
+
+  div.home div.content div.btns a.btn {
+    border-top-left-radius: 0;
+  }
+}
+/* #endregion */
+
+/* #region chefs section */
+div.chefs div.chefs-items-section {
+  row-gap: var(--gap);
+  margin-top: 45px;
+}
+
+div.chefs div.item,
+div.gallery div.item div.photo img,
+div.gallery div.item div.photo div.item-layer {
+  transition: transform var(--animation-duration);
+}
+
+div.chefs div.item {
+  border-radius: 8px;
+  box-shadow: 3px 3px 15px rgba(0, 0, 0, 0.1);
+}
+
+div.chefs div.item:hover {
+  transform: scale(1.07);
+}
+
+div.chefs div.item div.photo::after {
+  background-image: url("../images/team-shape.svg");
+  height: 60px;
+}
+
+div.chefs div.item div.item-content,
+div.contact div.content ul.contact-info li {
+  padding: var(--padding-25);
+}
+
+div.chefs div.item div.item-content {
+  padding-top: var(--padding-10);
+}
+
+div.chefs div.item div.item-content h4 {
+  margin-block: var(--margin-5) var(--padding-10);
+}
+
+div.chefs div.item div.item-content p {
+  font-style: italic;
+}
+
+div.chefs div.item div.social-media {
+  background-color: #ffffff4d;
+  right: 0;
+  top: var(--gap);
+  padding: var(--margin-20) 15px;
+  border-radius: var(--margin-5);
+  transform: translateX(100%);
+  transition: transform var(--animation-duration)
+    calc(var(--animation-duration) / 2);
+}
+
+div.chefs div.item:hover div.social-media {
+  transform: translateX(-10px);
+}
+
+div.chefs div.item div.social-media ul li {
+  margin-bottom: var(--margin-20);
+}
+
+div.chefs div.item div.social-media ul li:last-child {
+  margin-bottom: 0;
+}
+
+div.chefs div.item div.social-media ul li a i,
+div.contact div.content ul.contact-info li div.icon i {
+  font-size: var(--fs-18);
+}
+
+div.chefs div.item div.social-media ul li a i {
+  color: #37373f66;
+}
+
+div.chefs div.item div.social-media ul li a:hover i {
+  color: #37373fe6;
+}
+
+@media screen and (min-width: 768px) {
+  div.chefs div.item {
+    width: calc(calc(100% - var(--gap)) / 2);
+  }
+}
+
+@media screen and (min-width: 992px) {
+  div.chefs div.item {
+    width: calc(calc(100% - var(--gap) * 2) / 3);
+  }
+}
+/* #endregion */
+
+/* #region gallery section */
+div.gallery div.gallery-items-section,
+div.footer div.footer-container {
+  row-gap: var(--margin-20);
+}
+
+div.gallery div.gallery-items-section,
+div.contact div.content,
+div.contact div.content form button {
+  margin-top: var(--padding-25);
+}
+
+div.gallery div.item {
+  border: 4px solid var(--white-color);
+}
+
+div.gallery div.item:hover div.photo img {
+  transform: scale(1.1);
+}
+
+div.gallery div.item div.photo div.item-layer,
+div.contact div.content form input,
+div.contact div.content form textarea {
+  padding: var(--fs-15);
+}
+
+div.gallery div.item div.photo div.item-layer {
+  background-color: #00000096;
+  height: 100%;
+  row-gap: var(--margin-5);
+  transform: translateY(100%);
+}
+
+div.gallery div.item:hover div.photo div.item-layer {
+  transform: translateY(0);
+}
+
+div.gallery div.item div.item-layer p {
+  color: #ddd;
+}
+
+@media screen and (min-width: 768px) {
+  div.gallery div.gallery-items-section,
+  div.footer div.footer-container {
+    column-gap: var(--margin-20);
+  }
+
+  div.gallery div.gallery-items-section {
+    max-height: 1712px;
+  }
+
+  div.gallery div.item,
+  div.footer div.about,
+  div.footer div.contacts {
+    width: calc(calc(100% - var(--margin-20)) / 2);
+  }
+}
+
+@media screen and (min-width: 992px) {
+  div.gallery div.gallery-items-section {
+    max-height: 930px;
+  }
+
+  div.gallery div.item {
+    width: calc(calc(100% - var(--margin-20) * 2) / 3);
+  }
+
+  div.gallery div.omelet {
+    order: 1;
+  }
+
+  div.gallery div.burger {
+    order: 2;
+  }
+
+  div.gallery div.chicken {
+    order: 3;
+  }
+
+  div.gallery div.kebab {
+    order: 4;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  div.gallery div.gallery-items-section {
+    max-height: 1064px;
+  }
+}
+/* #endregion */
+
+/* #region contact section */
+div.contact,
+div.footer {
+  padding-block: var(--padding-50);
+}
+
+div.contact div.content ul.contact-info,
+div.contact div.content form,
+div.contact div.content form div.input-group {
+  row-gap: var(--fs-15);
+}
+
+div.contact div.content ul.contact-info {
+  margin-block: var(--padding-25);
+}
+
+div.contact div.content ul.contact-info li,
+div.footer div.about div.mealify-logo {
+  column-gap: var(--padding-10);
+}
+
+div.contact div.content ul.contact-info li {
+  background-color: hsl(
+    var(--white-hue),
+    var(--white-saturation),
+    calc(var(--white-lightness) - 4%)
+  );
+}
+
+div.contact div.content ul.contact-info li div.icon {
+  width: 50px;
+  height: 50px;
+}
+
+div.contact div.content ul.contact-info li h3 {
+  font-size: var(--margin-20);
+  color: #7d7d7d;
+  margin-bottom: var(--margin-5);
+}
+
+div.contact div.content form {
+  padding: var(--margin-20);
+  box-shadow: 0 0 30px #00000014;
+}
+
+div.contact div.content form input,
+div.contact div.content form textarea,
+div.footer div.newsletter div.email input {
+  outline: 0;
+}
+
+div.contact div.content form input,
+div.contact div.content form textarea {
+  border: 2px solid
+    hsl(
+      var(--white-hue),
+      calc(var(--white-saturation) + 10%),
+      calc(var(--white-lightness) - 10%)
+    );
+  transition: border-color var(--animation-duration);
+}
+
+div.contact div.content form input:focus,
+div.contact div.content form textarea:focus {
+  border-color: var(--primary-color);
+}
+
+div.contact div.content form textarea {
+  resize: none;
+}
+
+div.contact div.content form button {
+  padding: 12px 40px;
+  border: 2px solid var(--primary-color);
+  align-self: center;
+}
+
+@media screen and (min-width: 768px) {
+  div.contact div.content ul.contact-info li {
+    width: calc(calc(100% - var(--fs-15)) / 2);
+  }
+}
+
+@media screen and (min-width: 992px) {
+  div.contact div.content form div.input-group {
+    flex-direction: row;
+  }
+
+  div.contact div.content form div.input-group input {
+    width: calc(calc(100% - var(--fs-15)) / 2);
+  }
+}
+/* #endregion */
+
+/* #region footer section */
+div.footer {
+  background-image: linear-gradient(#0009, #0009),
+    url("../images/textured-metal-background.jpg");
+  background-size: contain;
+  box-shadow: 0 -1px 5px #0007;
+}
+
+div.footer div.about div.mealify-logo h2 {
+  font-size: 30px;
+}
+
+div.footer div.about p {
+  margin-block: var(--padding-10) var(--margin-20);
+}
+
+div.footer div.about div.social-media h3 {
+  border-bottom: 2px solid #ddd6;
+  padding-bottom: var(--padding-10);
+}
+
+div.footer div.about div.social-media ul {
+  justify-content: space-around;
+  padding-top: var(--margin-20);
+}
+
+div.footer div.about div.social-media ul li a {
+  font-size: 24px;
+}
+
+div.footer div.newsletter p {
+  margin-block: var(--padding-10);
+}
+
+div.footer div.newsletter div.email {
+  row-gap: var(--padding-10);
+}
+
+div.footer div.newsletter div.email button {
+  border-color: transparent;
+}
+
+div.footer div.newsletter div.email input,
+div.footer div.newsletter div.email button {
+  padding: var(--padding-10);
+}
+
+div.footer div.newsletter div.quick-links ul {
+  flex-wrap: wrap;
+  margin-top: var(--padding-10);
+}
+
+div.footer div.newsletter div.quick-links ul li {
+  width: calc(calc(100% - var(--margin-20)) / 2);
+  padding: var(--margin-5);
+  transition: all var(--animation-duration);
+}
+
+div.footer div.newsletter div.quick-links ul li:hover {
+  background-color: #222;
+  transform: translateX(10px);
+}
+
+div.footer div.contacts h3 {
+  margin-bottom: var(--padding-10);
+}
+
+div.footer div.contacts ul li {
+  column-gap: 8px;
+}
+
+div.footer div.contacts ul li i {
+  font-size: 22px;
+}
+
+@media screen and (min-width: 576px) {
+  div.footer div.newsletter div.email {
+    flex-direction: row;
+    column-gap: var(--margin-5);
+  }
+
+  div.footer div.newsletter div.email input {
+    flex-grow: 1;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  div.footer div.newsletter {
+    order: 2;
+    flex-grow: 1;
+  }
+
+  div.footer div.contacts {
+    order: 1;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  div.footer div.footer-container {
+    row-gap: 0;
+  }
+
+  div.footer div.about,
+  div.footer div.contacts {
+    width: calc(calc(100% - var(--margin-20) * 2) / 4);
+  }
+
+  div.footer div.newsletter {
+    width: calc(calc(100% - var(--margin-20) * 2) / 2);
+  }
+
+  div.footer div.newsletter,
+  div.footer div.contacts {
+    order: 0;
+  }
+}
+/* #endregion */
+
+/* #region dark mode section */
+body:has(input#theme-icon:checked) div.home,
+body:has(input#theme-icon:checked) div.gallery {
+  --light-gray-color: #252525;
+}
+
+body:has(input#theme-icon:checked) ::selection,
+body:has(input#theme-icon:checked) div.home div.navbar,
+body:has(input#theme-icon:checked) div.home div.content div.btns a.btn,
+body:has(input#theme-icon:checked)
+  div.home
+  div.content
+  div.btns
+  a.video-btn
+  div.icon::before,
+body:has(input#theme-icon:checked) div.chefs div.item,
+body:has(input#theme-icon:checked) div.contact div.content ul.contact-info li,
+body:has(input#theme-icon:checked)
+  div.contact
+  div.content
+  ul.contact-info
+  li
+  div.icon
+  i,
+body:has(input#theme-icon:checked) div.contact div.content form,
+body:has(input#theme-icon:checked) div.contact div.content form button,
+body:has(input#theme-icon:checked) div.footer div.newsletter div.email button {
+  --white-lightness: 9%;
+}
+
+body:has(input#theme-icon:checked) div.home div.navbar,
+body:has(input#theme-icon:checked)
+  div.home
+  div.content
+  div.btns
+  a.video-btn
+  div.icon::before,
+body:has(input#theme-icon:checked) div.chefs div.item,
+body:has(input#theme-icon:checked) div.contact div.content form {
+  background-color: hsl(
+    var(--white-hue),
+    var(--white-saturation),
+    var(--white-lightness)
+  );
+}
+
+body:has(input#theme-icon:checked) div.home div.navbar div.navbar-links ul li a,
+body:has(input#theme-icon:checked) div.home div.content p,
+body:has(input#theme-icon:checked) div.header-section h2,
+body:has(input#theme-icon:checked) div.chefs div.item div.item-content h4,
+body:has(input#theme-icon:checked) div.chefs div.item div.item-content p {
+  --tertiary-color: #9f9f9f;
+}
+
+body:has(input#theme-icon:checked):not(body:has(:target))
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#home"],
+body:has(input#theme-icon:checked)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a:hover,
+body:has(input#theme-icon:checked):has(div.home:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#home"],
+body:has(input#theme-icon:checked):has(div.chefs:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#chefs"],
+body:has(input#theme-icon:checked):has(div.gallery:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#gallery"],
+body:has(input#theme-icon:checked):has(div.contact:target)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a[href="#contact"] {
+  color: hsl(
+    var(--white-hue),
+    var(--white-saturation),
+    calc(var(--white-lightness) + 90%)
+  );
+}
+
+body:has(input#theme-icon:checked) ::selection,
+body:has(input#theme-icon:checked) div.home div.navbar div.navbar-logo a span,
+body:has(input#theme-icon:checked)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a::after,
+body:has(input#theme-icon:checked) div.home div.content div.btns a.btn,
+body:has(input#theme-icon:checked)
+  div.home
+  div.content
+  div.btns
+  a.video-btn:hover,
+body:has(input#theme-icon:checked)
+  div.home
+  div.content
+  div.btns
+  a.video-btn
+  div.icon,
+body:has(input#theme-icon:checked) div.header-section p span,
+body:has(input#theme-icon:checked)
+  div.contact
+  div.content
+  ul.contact-info
+  li
+  div.icon,
+body:has(input#theme-icon:checked) div.contact div.content form input:focus,
+body:has(input#theme-icon:checked) div.contact div.content form textarea:focus,
+body:has(input#theme-icon:checked) div.contact div.content form button,
+body:has(input#theme-icon:checked)
+  div.footer
+  div.about
+  div.mealify-logo
+  h2
+  span,
+body:has(input#theme-icon:checked) div.footer div.newsletter div.email button,
+body:has(input#theme-icon:checked) div.footer div.contacts ul li i {
+  --primary-hue: 35;
+  --primary-saturation: 72%;
+}
+
+body:has(input#theme-icon:checked) div.home div.navbar div.navbar-logo a span,
+body:has(input#theme-icon:checked)
+  div.home
+  div.content
+  div.btns
+  a.video-btn:hover,
+body:has(input#theme-icon:checked) div.header-section p span,
+body:has(input#theme-icon:checked)
+  div.footer
+  div.about
+  div.mealify-logo
+  h2
+  span,
+body:has(input#theme-icon:checked) div.footer div.contacts ul li i {
+  color: hsl(
+    var(--primary-hue),
+    var(--primary-saturation),
+    var(--primary-lightness)
+  );
+}
+
+body:has(input#theme-icon:checked)
+  div.home
+  div.navbar
+  div.navbar-links
+  ul
+  li
+  a::after,
+body:has(input#theme-icon:checked) div.home div.content div.btns a.btn,
+body:has(input#theme-icon:checked)
+  div.contact
+  div.content
+  ul.contact-info
+  li
+  div.icon,
+body:has(input#theme-icon:checked) div.contact div.content form button,
+body:has(input#theme-icon:checked) div.footer div.newsletter div.email button {
+  background-color: hsl(
+    var(--primary-hue),
+    var(--primary-saturation),
+    var(--primary-lightness)
+  );
+}
+
+body:has(input#theme-icon:checked) ::selection,
+body:has(input#theme-icon:checked) div.home div.content div.btns a.btn,
+body:has(input#theme-icon:checked)
+  div.contact
+  div.content
+  ul.contact-info
+  li
+  div.icon
+  i,
+body:has(input#theme-icon:checked) div.contact div.content form button,
+body:has(input#theme-icon:checked) div.footer div.newsletter div.email button {
+  color: hsl(var(--white-hue), var(--white-saturation), var(--white-lightness));
+}
+
+body:has(input#theme-icon:checked)
+  div.home
+  div.content
+  div.btns
+  a.video-btn
+  div.icon,
+body:has(input#theme-icon:checked) div.contact div.content form input:focus,
+body:has(input#theme-icon:checked) div.contact div.content form textarea:focus,
+body:has(input#theme-icon:checked) div.contact div.content form button {
+  --primary-color: hsl(
+    var(--primary-hue),
+    var(--primary-saturation),
+    var(--primary-lightness)
+  );
+}
+
+body:has(input#theme-icon:checked) div.chefs,
+body:has(input#theme-icon:checked) div.contact {
+  background-color: #202020;
+}
+
+body:has(input#theme-icon:checked) div.chefs div.item div.photo::after {
+  background-image: url("../images/team-shape-dark.svg");
+}
+
+body:has(input#theme-icon:checked)
+  div.contact
+  div.content
+  ul.contact-info
+  li
+  h3 {
+  color: #adadad;
+}
+
+body:has(input#theme-icon:checked)
+  div.home
+  div.navbar
+  div.theme-mode-icon
+  label
+  i.light-mode-icon {
+  display: inline-block;
+}
+/* #endregion */
